@@ -1,0 +1,39 @@
+These are just some companion notes on the procedure currently used to release Upstream, Midstream model-registry.
+
+At the time of writing, both repos are releasing from tags since there is no requirement for backporting.
+Eventually it should be switched to release from a branch (instead of tag).
+
+Assuming:
+
+```
+odh	git@github.com:opendatahub-io/model-registry.git (fetch)
+odh	git@github.com:opendatahub-io/model-registry.git (push)
+origin	git@github.com:<your username>/model-registry.git (fetch)
+origin	git@github.com:<your username>/model-registry.git (push)
+upstream	git@github.com:kubeflow/model-registry.git (fetch)
+upstream	git@github.com:kubeflow/model-registry.git (push)
+```
+
+and assuming `odh-main` tracks on `odh` remote.
+
+Example for `0.2.3`, where Upstream wants the `-alpha` suffix.
+
+```
+git checkout main
+git pull upstream main
+git tag v0.2.3-alpha
+git push upstream v0.2.3-alpha
+```
+
+At this point, Upstream is released.
+
+```
+git checkout odh-main
+git pull odh main
+git tag v0.2.3
+git push odh v0.2.3
+git tag py-v0.2.3a1
+git push odh py-v0.2.3a1
+```
+
+At this point, Midstream is released, both the container image and the Python client on pypi.
