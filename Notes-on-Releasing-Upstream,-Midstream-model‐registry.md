@@ -1,5 +1,7 @@
 These are just some companion notes on the procedure currently used to release Upstream, Midstream model-registry.
 
+## Model Registry itself
+
 At the time of writing, both repos are releasing from tags since there is no requirement for backporting.
 Eventually it should be switched to release from a branch (instead of tag).
 
@@ -40,3 +42,23 @@ git push odh py-v0.2.3a1
 ```
 
 At this point, Midstream is released, both the container image and the Python client on pypi.
+
+## Model Registry Operator
+
+- create release branch, example:
+```
+git checkout main
+git pull upstream main
+git checkout -b release/v0.2.3
+git push upstream release/v0.2.3
+```
+
+- create PR targeting the _release branch_ specifically
+you can follow this example: https://github.com/opendatahub-io/model-registry-operator/pull/116
+
+- merge the PR
+- create the Release from GitHub, select the _release branch_, input the new tag (in this example the tag is created from GitHub, otherwise you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
+
+## Wiring to opendatahub-community
+
+You can use this as example: https://github.com/opendatahub-io/opendatahub-community/issues/154#issuecomment-2226812326
