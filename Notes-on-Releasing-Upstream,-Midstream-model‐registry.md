@@ -31,6 +31,8 @@ git push upstream v0.2.3-alpha
 ```
 
 At this point, Upstream is released.
+- await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/kubeflow/model-registry/actions
+- draft a new release: https://github.com/kubeflow/model-registry/releases/new
 
 ```
 git checkout odh-main
