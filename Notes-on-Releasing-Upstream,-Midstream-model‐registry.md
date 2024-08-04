@@ -44,6 +44,7 @@ git push odh py-v0.2.3a1
 ```
 
 At this point, Midstream is released, both the container image and the Python client on pypi.
+- draft a new release: https://github.com/opendatahub-io/model-registry/releases/new
 
 ## Model Registry Operator
 
