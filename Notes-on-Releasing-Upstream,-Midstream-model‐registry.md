@@ -48,6 +48,15 @@ At this point, Midstream is released, both the container image and the Python cl
 
 ## Model Registry Operator
 
+Assuming:
+
+```
+origin	git@github.com:<your username>/model-registry-operator.git (fetch)
+origin	git@github.com:<your username>/model-registry-operator.git (push)
+upstream	git@github.com:opendatahub-io/model-registry-operator.git (fetch)
+upstream	git@github.com:opendatahub-io/model-registry-operator.git (push)
+```
+
 - create release branch, example:
 ```
 git checkout main
