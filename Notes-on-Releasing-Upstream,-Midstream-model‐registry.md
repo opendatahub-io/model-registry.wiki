@@ -65,7 +65,7 @@ git checkout -b release/v0.2.3
 git push upstream release/v0.2.3
 ```
 
-- create PR targeting the _release branch_ specifically
+- create PR ⚠️ targeting the _release branch_ ⚠️ specifically
 you can follow this example: https://github.com/opendatahub-io/model-registry-operator/pull/116
 
 - merge the PR
