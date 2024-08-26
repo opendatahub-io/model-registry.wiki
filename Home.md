@@ -1,3 +1,3 @@
 Welcome to the model-registry wiki!
 
-Notes on how to release: [article from this wiki](Notes-on-Releasing-Upstream,-Midstream-model‐registry)
+* Notes on [How to Release upstream and midstream for ODH](Notes-on-Releasing-Upstream,-Midstream-model‐registry)
