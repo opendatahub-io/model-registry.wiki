@@ -19,7 +19,7 @@ upstream	git@github.com:kubeflow/model-registry.git (push)
 and assuming `odh-main` tracks on `odh` remote.
 
 Prerequisites:
-- on main branches, the version of the Model Registry Python client is current.
+- on main branches, the version indicated by the [pyproject.toml](https://github.com/kubeflow/model-registry/blob/d2312907025adbe83d3faafbecf1474824d055ed/clients/python/pyproject.toml#L3) and [metadadata](https://github.com/kubeflow/model-registry/blob/d2312907025adbe83d3faafbecf1474824d055ed/clients/python/src/model_registry/__init__.py#L3) of the Model Registry Python client is current (that is, is already valorized to the target release number).
 
 Example for `0.2.3`, where Upstream wants the `-alpha` suffix.
 
