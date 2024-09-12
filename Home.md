@@ -4,4 +4,4 @@ Welcome to the model-registry wiki!
 * Notes on [Pull app usage](Notes-on-Pull-app)
 
 High-level diagram of upstream/midstream relations:
-![Productization diagram drawio](https://github.com/user-attachments/assets/f5d4b90d-eeeb-4a70-a6ee-27082bbe2c34)
+![Productization diagram drawio (1)](https://github.com/user-attachments/assets/296b7c96-14e1-40f6-972d-b6bddad7b230)
