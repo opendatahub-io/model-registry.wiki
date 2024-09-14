@@ -69,7 +69,7 @@ git push upstream release/v0.2.3
 you can follow this example: https://github.com/opendatahub-io/model-registry-operator/pull/116
 
 - merge the PR
-- create the Release from GitHub, select the _release branch_, input the new tag (in this example the tag is created from GitHub, otherwise you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
+- create the Release from GitHub, select the _release branch_, input the new tag (in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
 ## Wiring to opendatahub-community
 
