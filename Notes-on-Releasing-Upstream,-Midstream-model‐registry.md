@@ -20,6 +20,9 @@ and assuming `odh-main` tracks on `odh` remote.
 
 Prerequisites:
 - on main branches, the version indicated by the [pyproject.toml](https://github.com/kubeflow/model-registry/blob/d2312907025adbe83d3faafbecf1474824d055ed/clients/python/pyproject.toml#L3) and [metadadata](https://github.com/kubeflow/model-registry/blob/d2312907025adbe83d3faafbecf1474824d055ed/clients/python/src/model_registry/__init__.py#L3) of the Model Registry Python client is current (that is, is already valorized to the target release number).
+- midstream ODH/model-registry main branch is aligned with upstream KF/model-registry main branch.<br/>
+you can verify this by checking the latest commit on main from https://github.com/kubeflow/model-registry/commits/main/
+is present in https://github.com/opendatahub-io/model-registry/commits/main/
 
 Example for `0.2.3`, where Upstream wants the `-alpha` suffix.
 
