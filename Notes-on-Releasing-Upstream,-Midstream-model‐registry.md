@@ -16,7 +16,7 @@ upstream	git@github.com:kubeflow/model-registry.git (fetch)
 upstream	git@github.com:kubeflow/model-registry.git (push)
 ```
 
-and assuming `odh-main` tracks on `odh` remote.
+and assuming local branch `odh-main` tracks on `odh` remote the main branch.
 
 Prerequisites:
 - on main branches, the version indicated by the [pyproject.toml](https://github.com/kubeflow/model-registry/blob/d2312907025adbe83d3faafbecf1474824d055ed/clients/python/pyproject.toml#L3) and [metadadata](https://github.com/kubeflow/model-registry/blob/d2312907025adbe83d3faafbecf1474824d055ed/clients/python/src/model_registry/__init__.py#L3) of the Model Registry Python client is current (that is, is already valorized to the target release number).
@@ -24,18 +24,37 @@ Prerequisites:
 you can verify this by checking the latest commit on main from https://github.com/kubeflow/model-registry/commits/main/
 is present in https://github.com/opendatahub-io/model-registry/commits/main/
 
-Example for `0.2.3`, where Upstream wants the `-alpha` suffix.
-
 ```
 git checkout main
 git pull upstream main
-git tag v0.2.3-alpha
-git push upstream v0.2.3-alpha
 ```
 
-At this point, Upstream is released.
+Example for `0.2.8`, where Upstream wants the `-alpha` suffix.
+
+- create the release branch upstream
+
+```
+git checkout -b release/v0.2.8-alpha
+git push upstream release/v0.2.8-alpha
+```
+
+this creates the release branch upstream.
+
+Create a PR to update what's needed on the release branch, i.e. the manifest images.
+
+```
+pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=kubeflow/model-registry:v0.2.8-alpha && popd
+git checkout -b tarilabs-20241005-upstreamSync
+# using `git push origin`
+# will give back convenient command on the screen for copy/paste:
+git push --set-upstream origin tarilabs-20241005-upstreamSync
+```
+
+- create PR ⚠️ targeting the _release branch_ ⚠️ specifically
+- merge the PR
+
 - await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/kubeflow/model-registry/actions
-- draft a new release: https://github.com/kubeflow/model-registry/releases/new
+- create [the Release from GitHub](https://github.com/kubeflow/model-registry/releases/new), ⚠️ select the _release branch_ ⚠️ , input the _new tag_<br/>(in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
 ```
 git checkout odh-main
