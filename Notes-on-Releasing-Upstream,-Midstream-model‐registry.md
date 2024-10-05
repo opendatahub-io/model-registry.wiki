@@ -45,6 +45,8 @@ Create a PR to update what's needed on the release branch, i.e. the manifest ima
 ```
 pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=kubeflow/model-registry:v0.2.8-alpha && popd
 git checkout -b tarilabs-20241005-upstreamSync
+git add .
+git commit -s
 # using `git push origin`
 # will give back convenient command on the screen for copy/paste:
 git push --set-upstream origin tarilabs-20241005-upstreamSync
@@ -56,17 +58,45 @@ git push --set-upstream origin tarilabs-20241005-upstreamSync
 - await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/kubeflow/model-registry/actions
 - create [the Release from GitHub](https://github.com/kubeflow/model-registry/releases/new), ⚠️ select the _release branch_ ⚠️ , input the _new tag_<br/>(in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
+- create the release branch midstream
+
 ```
 git checkout odh-main
 git pull odh main
-git tag v0.2.3
-git push odh v0.2.3
-git tag py-v0.2.3a1
-git push odh py-v0.2.3a1
+git checkout -b release/v0.2.8
+git push odh release/v0.2.8
+```
+
+this creates the release branch Midstream.
+
+Create a PR to update what's needed on the release branch, i.e. the manifest images (although, these are not used in Midstream)
+
+```
+pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=quay.io/opendatahub/model-registry:v0.2.8 && popd
+git checkout -b tarilabs-20241005-release-odh
+git add .
+git commit -s
+# using `git push origin`
+# will give back convenient command on the screen for copy/paste:
+git push --set-upstream origin tarilabs-20241005-release-odh
+```
+
+- create PR ⚠️ targeting `opendatahub-io` organization and the _release branch_ ⚠️ specifically
+- merge the PR
+
+- await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/opendatahub-io/model-registry/actions
+- create [the Release from GitHub](https://github.com/opendatahub-io/model-registry/releases/new), ⚠️ select the _release branch_ ⚠️ , input the _new tag_<br/>(in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
+
+- release the MR Python client
+
+```
+git checkout release/v0.2.8
+git pull odh release/v0.2.8
+git tag py-v0.2.8a1
+git push odh py-v0.2.8a1
 ```
 
 At this point, Midstream is released, both the container image and the Python client on pypi.
-- draft a new release: https://github.com/opendatahub-io/model-registry/releases/new
 
 ## Model Registry Operator
 
