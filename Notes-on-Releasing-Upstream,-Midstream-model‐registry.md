@@ -29,13 +29,13 @@ git checkout main
 git pull upstream main
 ```
 
-Example for `0.2.8`, where Upstream wants the `-alpha` suffix.
+Example for `0.2.9`, where Upstream no longer explicits the `-alpha` suffix (see [here](https://github.com/kubeflow/model-registry/issues/435#issuecomment-2384745910)).
 
 - create the release branch upstream
 
 ```
-git checkout -b release/v0.2.8-alpha
-git push upstream release/v0.2.8-alpha
+git checkout -b release/v0.2.9
+git push upstream release/v0.2.9
 ```
 
 this creates the release branch upstream.
@@ -58,13 +58,19 @@ git push --set-upstream origin tarilabs-20241005-upstreamSync
 - if you create the tag from local git (see point below); await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/kubeflow/model-registry/actions
 - create [the Release from GitHub](https://github.com/kubeflow/model-registry/releases/new), ⚠️ select the _release branch_ ⚠️ , input the _new tag_<br/>(in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
+- before creating locally the release branch for midstream, you'll need to remove the previously created local branch
+
+```
+git branch -D release/v0.2.9
+```
+
 - create the release branch midstream
 
 ```
 git checkout odh-main
 git pull odh main
-git checkout -b release/v0.2.8
-git push odh release/v0.2.8
+git checkout -b release/v0.2.9
+git push odh release/v0.2.9
 ```
 
 this creates the release branch Midstream.
@@ -72,7 +78,7 @@ this creates the release branch Midstream.
 Create a PR to update what's needed on the release branch, i.e. the manifest images (although, these are not used in Midstream)
 
 ```
-pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=quay.io/opendatahub/model-registry:v0.2.8 && popd
+pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=quay.io/opendatahub/model-registry:v0.2.9 && popd
 git checkout -b tarilabs-20241005-release-odh
 git add .
 git commit -s
