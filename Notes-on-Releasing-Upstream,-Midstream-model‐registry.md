@@ -91,7 +91,7 @@ git push --set-upstream origin tarilabs-20241005-release-odh
 - create PR ⚠️ targeting `opendatahub-io` organization and the _release branch_ ⚠️ specifically
 - merge the PR
 
-- await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/opendatahub-io/model-registry/actions
+- if you create the tag from local git (see point below); await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/opendatahub-io/model-registry/actions
 - create [the Release from GitHub](https://github.com/opendatahub-io/model-registry/releases/new), ⚠️ select the _release branch_ ⚠️ , input the _new tag_<br/>(in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
 - release the MR Python client
