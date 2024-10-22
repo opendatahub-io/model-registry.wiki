@@ -81,8 +81,9 @@ this creates the release branch Midstream.
 Create a PR to update what's needed on the release branch, i.e. the manifest images (although, these are not used in Midstream)
 
 ```
-pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=quay.io/opendatahub/model-registry:v0.2.9 && popd
 git checkout -b tarilabs-20241005-release-odh
+pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=quay.io/opendatahub/model-registry:v0.2.9 && popd
+pushd manifests/kustomize/options/csi && kustomize edit set image kubeflow/model-registry-storage-initializer=quay.io/opendatahub/model-registry-storage-initializer:v0.2.9 && popd
 git add .
 git commit -s
 # using `git push origin`
