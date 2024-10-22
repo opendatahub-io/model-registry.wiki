@@ -43,8 +43,9 @@ this creates the release branch upstream.
 Create a PR to update what's needed on the release branch, i.e. the manifest images.
 
 ```
-pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=kubeflow/model-registry:v0.2.8-alpha && popd
 git checkout -b tarilabs-20241005-upstreamSync
+pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=kubeflow/model-registry:v0.2.9 && popd
+pushd manifests/kustomize/options/csi && kustomize edit set image kubeflow/model-registry-storage-initializer=kubeflow/model-registry-storage-initializer:v0.2.9 && popd
 git add .
 git commit -s
 # using `git push origin`
