@@ -40,7 +40,7 @@ git pull odh main
 
 # I prefer to create a working branch
 git checkout -b tarilabs-20240912-sync
-git merge upstream/main
+git merge --signoff upstream/main
 
 # will need to resolve conflicts at this point,
 # using editor
