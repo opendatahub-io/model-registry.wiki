@@ -53,7 +53,7 @@ git commit -s
 git push --set-upstream origin tarilabs-20241005-upstreamSync
 ```
 
-- create PR ⚠️ targeting the _release branch_ ⚠️ specifically
+- create PR ⚠️ targeting the _release branch_ ⚠️ specifically (title ~like: `chore: align manifest for 0.2.10`)
 - merge the PR (you can manually add the approved, lgtm labels)
 
 - optional. if you create the tag from local git (see point below); await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/kubeflow/model-registry/actions
@@ -98,7 +98,7 @@ git commit -s
 git push --set-upstream origin tarilabs-20241005-release-odh
 ```
 
-- create PR ⚠️ targeting `opendatahub-io` organization and the _release branch_ ⚠️ specifically
+- create PR ⚠️ targeting `opendatahub-io` organization and the _release branch_ ⚠️ specifically (title ~like: `chore: align manifest for 0.2.10 for ODH`)
 - merge the PR
 
 - optional. if you create the tag from local git (see point below); await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/opendatahub-io/model-registry/actions
