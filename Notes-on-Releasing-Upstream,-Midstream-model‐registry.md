@@ -61,6 +61,13 @@ git push --set-upstream origin tarilabs-20241005-upstreamSync
 Encouraging in upstream to mark it as a non-production release (in the github screen).
 Encouraging to use the "alpha" version policy of KF in the beginning of the release markdown (see previous pre-releases).
 
+It is helpful to prefix this in the release notes:
+
+```md
+> **Alpha**
+> This Kubeflow component has alpha status with limited support. See the [Kubeflow versioning policies](https://www.kubeflow.org/docs/started/support/#application-status). The Kubeflow team is interested in your [feedback](https://github.com/kubeflow/model-registry)about the usability of the feature.
+```
+
 - before creating locally the release branch for midstream, you'll need to remove the previously created local branch
 
 ```
