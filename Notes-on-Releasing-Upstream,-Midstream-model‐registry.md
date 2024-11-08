@@ -100,10 +100,10 @@ git push --set-upstream origin tarilabs-20241005-release-odh
 - release the MR Python client
 
 ```
-git checkout release/v0.2.8
-git pull odh release/v0.2.8
-git tag py-v0.2.8a1
-git push odh py-v0.2.8a1
+git checkout release/v0.2.9
+git pull odh release/v0.2.9
+git tag py-v0.2.9
+git push odh py-v0.2.9
 ```
 
 At this point, Midstream is released, both the container image and the Python client on pypi.
