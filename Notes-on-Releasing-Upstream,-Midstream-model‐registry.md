@@ -29,13 +29,18 @@ git checkout main
 git pull upstream main
 ```
 
-Example for `0.2.9`, where Upstream no longer explicits the `-alpha` suffix (see [here](https://github.com/kubeflow/model-registry/issues/435#issuecomment-2384745910)).
+Example for `0.2.10`, where Upstream no longer explicits the `-alpha` suffix (see [here](https://github.com/kubeflow/model-registry/issues/435#issuecomment-2384745910)).
+
+```sh
+VVERSION=v0.2.10
+TDATE=$(date "+%Y%m%d")
+```
 
 - create the release branch upstream
 
 ```
-git checkout -b release/v0.2.9
-git push upstream release/v0.2.9
+git checkout -b release/$VVERSION
+git push upstream release/$VVERSION
 ```
 
 this creates the release branch upstream.
@@ -43,14 +48,14 @@ this creates the release branch upstream.
 Create a PR to update what's needed on the release branch, i.e. the manifest images.
 
 ```
-git checkout -b tarilabs-20241005-upstreamSync
-pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=kubeflow/model-registry:v0.2.9 && popd
-pushd manifests/kustomize/options/csi && kustomize edit set image kubeflow/model-registry-storage-initializer=kubeflow/model-registry-storage-initializer:v0.2.9 && popd
+git checkout -b tarilabs-$TDATE-upstreamSync
+pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=kubeflow/model-registry:$VVERSION && popd
+pushd manifests/kustomize/options/csi && kustomize edit set image kubeflow/model-registry-storage-initializer=kubeflow/model-registry-storage-initializer:$VVERSION && popd
 git add .
 git commit -s
 # using `git push origin`
 # will give back convenient command on the screen for copy/paste:
-git push --set-upstream origin tarilabs-20241005-upstreamSync
+git push --set-upstream origin tarilabs-20241108-upstreamSync
 ```
 
 - create PR ⚠️ targeting the _release branch_ ⚠️ specifically (title ~like: `chore: align manifest for 0.2.10`)
@@ -71,7 +76,7 @@ It is helpful to prefix this in the release notes:
 - before creating locally the release branch for midstream, you'll need to remove the previously created local branch
 
 ```
-git branch -D release/v0.2.9
+git branch -D release/$VVERSION
 ```
 
 - create the release branch midstream
@@ -79,8 +84,8 @@ git branch -D release/v0.2.9
 ```
 git checkout odh-main
 git pull odh main
-git checkout -b release/v0.2.9
-git push odh release/v0.2.9
+git checkout -b release/$VVERSION
+git push odh release/$VVERSION
 ```
 
 this creates the release branch Midstream.
@@ -88,32 +93,46 @@ this creates the release branch Midstream.
 Create a PR to update what's needed on the release branch, i.e. the manifest images (although, these are not used in Midstream)
 
 ```
-git checkout -b tarilabs-20241005-release-odh
-pushd manifests/kustomize/base && kustomize edit set image quay.io/opendatahub/model-registry=quay.io/opendatahub/model-registry:v0.2.9 && popd
-pushd manifests/kustomize/options/csi && kustomize edit set image quay.io/opendatahub/model-registry-storage-initializer=quay.io/opendatahub/model-registry-storage-initializer:v0.2.9 && popd
+git checkout -b tarilabs-$TDATE-release-odh
+pushd manifests/kustomize/base && kustomize edit set image quay.io/opendatahub/model-registry=quay.io/opendatahub/model-registry:$VVERSION && popd
+pushd manifests/kustomize/options/csi && kustomize edit set image quay.io/opendatahub/model-registry-storage-initializer=quay.io/opendatahub/model-registry-storage-initializer:$VVERSION && popd
 git add .
 git commit -s
 # using `git push origin`
 # will give back convenient command on the screen for copy/paste:
-git push --set-upstream origin tarilabs-20241005-release-odh
+git push --set-upstream origin tarilabs-20241108-release-odh
 ```
+
+---
 
 > [!NOTE]
 > It is helpful to create the release branch in the operator at this point (see below)
+
+```sh
+pushd ../model-registry-operator
+git checkout main
+git pull upstream main
+git checkout -b release/$VVERSION
+git push upstream release/$VVERSION
+popd
+```
+
+---
 
 - create PR ⚠️ targeting `opendatahub-io` organization and the _release branch_ ⚠️ specifically (title ~like: `chore: align manifest for 0.2.10 for ODH`)
 - merge the PR
 
 - optional. if you create the tag from local git (see point below); await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/opendatahub-io/model-registry/actions
+
 - create [the Release from GitHub](https://github.com/opendatahub-io/model-registry/releases/new), ⚠️ select the _release branch_ ⚠️ , input the _new tag_<br/>(in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
 - release the MR Python client
 
 ```
-git checkout release/v0.2.9
-git pull odh release/v0.2.9
-git tag py-v0.2.9
-git push odh py-v0.2.9
+git checkout release/$VVERSION
+git pull odh release/$VVERSION
+git tag py-$VVERSION
+git push odh py-$VVERSION
 ```
 
 At this point, Midstream is released, both the container image and the Python client on pypi.
@@ -129,7 +148,13 @@ upstream	git@github.com:opendatahub-io/model-registry-operator.git (fetch)
 upstream	git@github.com:opendatahub-io/model-registry-operator.git (push)
 ```
 
-- create release branch, example:
+- ensure the release branch was created as part of the release cycle above, or create it now if following a different process.
+
+> [!NOTE]
+> this step is typically performed a bit earlier as part of the release of midstream.
+
+<details>
+
 ```
 git checkout main
 git pull upstream main
@@ -137,10 +162,13 @@ git checkout -b release/v0.2.3
 git push upstream release/v0.2.3
 ```
 
+</details>
+
 - create PR ⚠️ targeting the _release branch_ ⚠️ specifically
 you can follow this example: https://github.com/opendatahub-io/model-registry-operator/pull/116
 
 - merge the PR
+
 - create [the Release from GitHub](https://github.com/opendatahub-io/model-registry-operator/releases/new), ⚠️ select the _release branch_ ⚠️ , input the new tag (in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
 ## Wiring to opendatahub-community
