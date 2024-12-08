@@ -53,6 +53,9 @@ pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-regist
 pushd manifests/kustomize/options/csi && kustomize edit set image kubeflow/model-registry-storage-initializer=kubeflow/model-registry-storage-initializer:$VVERSION && popd
 git add .
 git commit -s
+
+# suggested commit msg: "chore: align manifest for 0.2.10"
+
 # using `git push origin`
 # will give back convenient command on the screen for copy/paste:
 git push --set-upstream origin tarilabs-20241108-upstreamSync
