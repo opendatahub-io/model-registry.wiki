@@ -101,6 +101,9 @@ pushd manifests/kustomize/base && kustomize edit set image quay.io/opendatahub/m
 pushd manifests/kustomize/options/csi && kustomize edit set image quay.io/opendatahub/model-registry-storage-initializer=quay.io/opendatahub/model-registry-storage-initializer:$VVERSION && popd
 git add .
 git commit -s
+
+# suggested commit msg: "chore: align manifest for 0.2.10 for ODH"
+
 # using `git push origin`
 # will give back convenient command on the screen for copy/paste:
 git push --set-upstream origin tarilabs-20241108-release-odh
