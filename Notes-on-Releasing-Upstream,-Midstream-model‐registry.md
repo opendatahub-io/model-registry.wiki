@@ -107,7 +107,8 @@ git commit -s
 
 # using `git push origin`
 # will give back convenient command on the screen for copy/paste:
-git push --set-upstream origin tarilabs-20241108-release-odh
+# eg: git push --set-upstream origin tarilabs-20241108-release-odh
+git push --set-upstream origin tarilabs-$TDATE-release-odh
 ```
 
 ---
