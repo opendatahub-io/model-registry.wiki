@@ -58,7 +58,8 @@ git commit -s
 
 # using `git push origin`
 # will give back convenient command on the screen for copy/paste:
-git push --set-upstream origin tarilabs-20241108-upstreamSync
+# eg: git push --set-upstream origin tarilabs-20241108-upstreamSync
+git push --set-upstream origin tarilabs-$TDATE-upstreamSync
 ```
 
 - create PR ⚠️ targeting the _release branch_ ⚠️ specifically (title ~like: `chore: align manifest for 0.2.10`)
