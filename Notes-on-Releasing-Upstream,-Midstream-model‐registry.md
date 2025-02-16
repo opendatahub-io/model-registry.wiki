@@ -184,3 +184,7 @@ you can follow this example: https://github.com/opendatahub-io/model-registry-op
 ## Wiring to opendatahub-community
 
 You can use this as example: https://github.com/opendatahub-io/opendatahub-community/issues/154#issuecomment-2226812326
+
+## KF/manifests
+
+The KF/model-registry manifests need to be sync'd to KF/manifests repository using the Manifest/Platform WG provided script (in the KF/manifests repo).
