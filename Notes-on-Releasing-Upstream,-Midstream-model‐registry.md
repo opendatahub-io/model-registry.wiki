@@ -188,3 +188,7 @@ You can use this as example: https://github.com/opendatahub-io/opendatahub-commu
 ## KF/manifests
 
 The KF/model-registry manifests need to be sync'd to KF/manifests repository using the Manifest/Platform WG provided script (in the KF/manifests repo).
+
+## KF/website
+
+Update latest MR release version number in the KF/website repo.
