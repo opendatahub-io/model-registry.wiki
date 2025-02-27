@@ -51,7 +51,7 @@ Create a PR to update what's needed on the release branch, i.e. the manifest ima
 git checkout -b tarilabs-$TDATE-upstreamSync
 pushd manifests/kustomize/base && kustomize edit set image kubeflow/model-registry=kubeflow/model-registry:$VVERSION && popd
 pushd manifests/kustomize/options/csi && kustomize edit set image kubeflow/model-registry-storage-initializer=kubeflow/model-registry-storage-initializer:$VVERSION && popd
-pushd manifests/kustomize/options/ui/base && kustomize edit set image model-registry-ui-image=docker.io/kubeflow/model-registry-ui:$VVERSION && popd
+pushd manifests/kustomize/options/ui/base && kustomize edit set image model-registry-ui=docker.io/kubeflow/model-registry-ui:$VVERSION && popd
 git add .
 git commit -s
 
