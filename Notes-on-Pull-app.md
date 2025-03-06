@@ -49,6 +49,7 @@ git merge --signoff upstream/main
 
 git commit -s
 
+# A good commit message: "periodic sync upstream KF to midstream ODH"
 # Resolution of conflicts done, time to raise a PR
 # git push origin
 # the command above will fail giving me the handy copy-paste, below:
