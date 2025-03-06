@@ -33,13 +33,14 @@ and assuming `odh-main` tracks on `odh` remote.
 I perform a manual operation like the Pull app and resolve the conflicts with:
 
 ```sh
+TDATE=$(date "+%Y%m%d")
 git checkout main
 git pull upstream main
 git checkout odh-main
 git pull odh main
 
 # I prefer to create a working branch
-git checkout -b tarilabs-20240912-sync
+git checkout -b tarilabs-$TDATE-sync
 git merge --signoff upstream/main
 
 # will need to resolve conflicts at this point,
@@ -49,12 +50,10 @@ git merge --signoff upstream/main
 git commit -s
 
 # Resolution of conflicts done, time to raise a PR
-
-git push origin
-
+# git push origin
 # the command above will fail giving me the handy copy-paste, below:
 
-git push --set-upstream origin tarilabs-20240912-sync
+git push --set-upstream origin tarilabs-$TDATE-sync
 
 # the command above will give me the URL I follow,
 # to which I s/kubeflow/opendatahub-io/ in the redirected URL
