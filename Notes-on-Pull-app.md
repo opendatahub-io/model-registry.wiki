@@ -49,7 +49,6 @@ git merge --signoff upstream/main
 
 git commit -s
 
-# A good commit message: "periodic sync upstream KF to midstream ODH"
 # Resolution of conflicts done, time to raise a PR
 # git push origin
 # the command above will fail giving me the handy copy-paste, below:
@@ -58,6 +57,8 @@ git push --set-upstream origin tarilabs-$TDATE-sync
 
 # the command above will give me the URL I follow,
 # to which I s/kubeflow/opendatahub-io/ in the redirected URL
+echo "You can double-click to follow or copy-paste the URL below:"
+echo "https://github.com/opendatahub-io/model-registry/compare/main...tarilabs:model-registry:tarilabs-$TDATE-sync?expand=1&title=periodic%20sync%20upstream%20KF%20to%20midstream%20ODH&labels=tide%2Fmerge-method-merge"
 ```
 
 at this point, refer back to [guideline for the happy path](#happy-path) and close the superseeded PR.
