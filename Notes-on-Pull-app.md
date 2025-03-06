@@ -58,7 +58,7 @@ git push --set-upstream origin tarilabs-$TDATE-sync
 # the command above will give me the URL I follow,
 # to which I s/kubeflow/opendatahub-io/ in the redirected URL
 echo "You can double-click to follow or copy-paste the URL below:"
-echo "https://github.com/opendatahub-io/model-registry/compare/main...tarilabs:model-registry:tarilabs-$TDATE-sync?expand=1&title=periodic%20sync%20upstream%20KF%20to%20midstream%20ODH&labels=tide%2Fmerge-method-merge&description=add%20bulletpoint%20of%20each%20commit%20referencing%20upstream%20PRs"
+echo "https://github.com/opendatahub-io/model-registry/compare/main...tarilabs:model-registry:tarilabs-$TDATE-sync?expand=1&title=periodic%20sync%20upstream%20KF%20to%20midstream%20ODH&labels=tide%2Fmerge-method-merge&body=add%20bulletpoint%20of%20each%20commit%20referencing%20upstream%20PRs"
 ```
 
 at this point, refer back to [guideline for the happy path](#happy-path) and close the superseeded PR.
