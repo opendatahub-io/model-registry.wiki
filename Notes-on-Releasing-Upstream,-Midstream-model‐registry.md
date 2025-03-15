@@ -192,3 +192,8 @@ The KF/model-registry manifests need to be sync'd to KF/manifests repository usi
 ## KF/website
 
 Update latest MR release version number in the KF/website repo.
+
+## Anticipate prerequisites
+
+See at the beginning "Prerequisites", to facilitate the next round, now it's the best time:
+- bump already MR py client to the next version
