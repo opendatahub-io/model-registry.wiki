@@ -189,6 +189,12 @@ You can use this as example: https://github.com/opendatahub-io/opendatahub-commu
 
 The KF/model-registry manifests need to be sync'd to KF/manifests repository using the Manifest/Platform WG provided script (in the KF/manifests repo).
 
+Example PR:
+- https://github.com/kubeflow/manifests/pull/3053
+
+It is supposed to work by leveraging sync script in KF/manifests repo:
+- https://github.com/kubeflow/manifests/blob/13a72b79e6f107118bfaeeba2bb26fc21e9244b6/scripts/synchronize-model-registry-manifests.sh#L18
+
 ## KF/website
 
 Update latest MR release version number in the KF/website repo.
