@@ -199,6 +199,9 @@ It is supposed to work by leveraging sync script in KF/manifests repo:
 
 Update latest MR release version number in the KF/website repo.
 
+Example PR:
+- https://github.com/kubeflow/website/pull/4046
+
 ## Anticipate prerequisites
 
 See at the beginning "Prerequisites", to facilitate the next round, now it's the best time:
