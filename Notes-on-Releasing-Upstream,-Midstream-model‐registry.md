@@ -205,4 +205,5 @@ Example PR:
 ## Anticipate prerequisites
 
 See at the beginning "Prerequisites", to facilitate the next round, now it's the best time:
-- bump already MR py client to the next version
+- bump already MR py client to the next version, example PR
+https://github.com/kubeflow/model-registry/pull/871
