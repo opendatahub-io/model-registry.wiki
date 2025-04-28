@@ -202,6 +202,8 @@ Update latest MR release version number in the KF/website repo.
 Example PR:
 - https://github.com/kubeflow/website/pull/4046
 
+Please notice the OpenAPI spec in the Reference section is automatically updated, since it is sourced from the repo: https://github.com/kubeflow/website/blob/23d50fea25adbb4883ab21ca64d19db9100390bf/content/en/docs/components/model-registry/reference/rest-api.md#L44-L47
+
 ## Anticipate prerequisites
 
 See at the beginning "Prerequisites", to facilitate the next round, now it's the best time:
