@@ -24,7 +24,9 @@ Procedure:
 
 - Follow the upstream release procedure, including the release of the Model Registry Go REST server and MR py client: https://github.com/kubeflow/model-registry/blob/main/RELEASE.md
 
-- IFF you enacted the release Upstream, before creating locally the release branch for midstream, you'll need to remove the previously created local branch of release
+- Setup local branch, OR setup shell variables for the midstream release
+
+IFF you enacted the release Upstream yourselves just before reaching this point, before creating locally the release branch for midstream, you'll likely need to remove the previously created local branch of release
 
 ```
 git branch -D release/$VVERSION
