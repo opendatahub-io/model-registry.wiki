@@ -91,6 +91,8 @@ popd
 
 - optional. if you create the tag from local git (see point below); await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/opendatahub-io/model-registry/actions
 
+- kick-start the release from Konflux: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml by selecting Repository name `model-registry`, Target Release Branch `release/v...` and New version `v...` (you can reference [this example](https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml) run)
+
 - create [the Release from GitHub](https://github.com/opendatahub-io/model-registry/releases/new), ⚠️ select the _release branch_ ⚠️ , input the _new tag_<br/>(in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
 At this point, Midstream is released.
@@ -126,6 +128,8 @@ git push upstream release/v0.2.3
 you can follow this example: https://github.com/opendatahub-io/model-registry-operator/pull/213
 
 - merge the PR
+
+- kick-start the release from Konflux: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml by selecting Repository name `model-registry-operator`, Target Release Branch `release/v...` and New version `v...` (you can reference [this example](https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml) run)
 
 - create [the Release from GitHub](https://github.com/opendatahub-io/model-registry-operator/releases/new), ⚠️ select the _release branch_ ⚠️ , input the new tag (in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
