@@ -28,7 +28,11 @@ upstream	git@github.com:kubeflow/model-registry.git (fetch)
 upstream	git@github.com:kubeflow/model-registry.git (push)
 ```
 
-and assuming `odh-main` tracks on `odh` remote.
+and assuming `odh-main` tracks on `odh` remote. If not, you can do so by running the following command:
+
+```shell
+git branch --track main-odh odh/main
+```
 
 I perform a manual operation like the Pull app and resolve the conflicts with:
 
