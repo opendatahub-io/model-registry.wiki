@@ -7,11 +7,11 @@ There are few gotchas:
 - the Pull app checks the commits in this repo with the same hash as from upstream
 
 To manage the PRs by this app:
-- ensure label is applied.
+- ensure `tide/merge-method-merge` label is actually applied in the automatic PR by the app.
 - list commits and identify which commit you want to keep, and which you want to ignore
   - for commits to keep, I mention them in a "keep (link)" in the review
   - for commits to skip, I create a revert commit, and I mention them in a "skip (links)" in the review 
-- providing the link in the review, make it a bit easier to see from upstream where/when it was incorporated midstream.
+- providing the link to the original PR from Kubeflow repo in the review, make it a bit easier to see from upstream where/when it was incorporated midstream.
 
 # Resolving conflicts
 
