@@ -51,6 +51,13 @@ git merge --signoff upstream/main
 # using editor
 # once conflict is resolved it I stage the resolved file
 
+```
+
+you will need to resolve conflicts at this point, using editor, etc.
+
+Once conflicts are resolved, stage the resolved file(s) and continue with:
+
+```sh
 git commit -s
 
 # Resolution of conflicts done, time to raise a PR
