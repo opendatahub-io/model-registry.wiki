@@ -94,6 +94,8 @@ popd
 
 - kick-start the release from Konflux: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml by selecting Repository name `model-registry`, Target Release Branch `release/v...` and New version `v...` (you can reference [this example](https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml) run)
 
+  - merge the KONFLUX PR on the target-release branch created by automation; this will publish the container image(s).
+
 - create [the Release from GitHub](https://github.com/opendatahub-io/model-registry/releases/new), ⚠️ select the _release branch_ ⚠️ , input the _new tag_<br/>(in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
 At this point, Midstream is released.
@@ -131,6 +133,8 @@ you can follow this example: https://github.com/opendatahub-io/model-registry-op
 - merge the PR
 
 - kick-start the release from Konflux: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml by selecting Repository name `model-registry-operator`, Target Release Branch `release/v...` and New version `v...` (you can reference [this example](https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml) run)
+
+  - merge the KONFLUX PR on the target-release branch created by automation; this will publish the container image(s).
 
 - create [the Release from GitHub](https://github.com/opendatahub-io/model-registry-operator/releases/new), ⚠️ select the _release branch_ ⚠️ , input the new tag (in this example the tag is created from GitHub; alternatively, you could just do the tag manually by checking out the release branch locally--remember to pull!!--and issuing the tag from local machine)
 
