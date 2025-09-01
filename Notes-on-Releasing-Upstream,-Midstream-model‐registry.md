@@ -126,7 +126,7 @@ git push upstream release/v0.2.3
 </details>
 
 - create PR ⚠️ targeting the _release branch_ ⚠️ specifically
-you can follow this example: https://github.com/opendatahub-io/model-registry-operator/pull/213
+you can follow this example: https://github.com/opendatahub-io/model-registry-operator/pull/301
 
 - merge the PR
 
