@@ -13,7 +13,7 @@ upstream	git@github.com:kubeflow/model-registry.git (fetch)
 upstream	git@github.com:kubeflow/model-registry.git (push)
 ```
 
-and assuming local branch `odh-main` tracks on `odh` remote the main branch.
+and assuming local branch `odh-main` tracks on `odh` remote the main branch, and `odh-stable` tracks on `odh` remote the `stable` branch.
 
 Prerequisites:
 - midstream ODH/model-registry main branch is aligned with upstream KF/model-registry main branch.<br/>
@@ -46,6 +46,10 @@ TDATE=$(date "+%Y%m%d")
 ```
 git checkout odh-main
 git pull odh main
+git checkout odh-stable
+git pull odh stable
+git merge --no-ff odh/main -s -m "Merge branch 'main' into stable"
+git push odh stable
 git checkout -b release/$VVERSION
 git push odh release/$VVERSION
 ```
