@@ -20,8 +20,12 @@ Prerequisites:
 you can verify this by checking the latest commit on main from https://github.com/kubeflow/model-registry/commits/main/
 is present in https://github.com/opendatahub-io/model-registry/commits/main/
 - midstream ODH/model-registry `stable` branch has been aligned with ODH/model-registry `main` branch
-  - by coordinating this main-to-stable sync with relevant stakeholders (QE roles)
-  - by means of [automatic update GHA](https://github.com/opendatahub-io/model-registry/blob/main/.github/workflows/sync-branch-stable.yml) which will [create a PR titled "sync: main to stable"](https://github.com/opendatahub-io/model-registry/pulls?q=is%3Apr+is%3Aopen+%22sync%3A+main+to+stable%22),
+  - by coordinating this main-to-stable sync with relevant stakeholders (QE roles)<br/>
+Example:<br/>
+Ask the QE roles if they already synced `stable` branch here in midstream with the latest content from `main` branch
+  - by means of [automatic update GHA](https://github.com/opendatahub-io/model-registry/blob/main/.github/workflows/sync-branch-stable.yml) which will [create a PR titled "sync: main to stable"](https://github.com/opendatahub-io/model-registry/pulls?q=is%3Apr+is%3Aopen+%22sync%3A+main+to+stable%22) which need be merged with merge-commit<br/>
+Example:<br/>
+Ensure there is no open pending PR titled "sync: main to stable"
   - (or done manually) <details>
 ```sh
 git checkout odh-main
