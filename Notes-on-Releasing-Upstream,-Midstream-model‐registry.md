@@ -26,17 +26,19 @@ Ask the QE roles if they already synced `stable` branch here in midstream with t
   - by means of [automatic update GHA](https://github.com/opendatahub-io/model-registry/blob/main/.github/workflows/sync-branch-stable.yml) which will [create a PR titled "sync: main to stable"](https://github.com/opendatahub-io/model-registry/pulls?q=is%3Apr+is%3Aopen+%22sync%3A+main+to+stable%22) which need be merged with merge-commit<br/>
 Example:<br/>
 Ensure there is no open pending PR titled "sync: main to stable"
-  - (or done manually) <details>
-```sh
-git checkout odh-main
-git pull odh main
-git checkout odh-stable
-git pull odh stable
-git merge --no-ff odh/main -s -m "Merge branch 'main' into stable"
-git push odh stable
-```
-</details>
-
+  - (or done manually)
+  <details>
+  
+  ```sh
+  git checkout odh-main
+  git pull odh main
+  git checkout odh-stable
+  git pull odh stable
+  git merge --no-ff odh/main -s -m "Merge branch 'main' into stable"
+  git push odh stable
+  ```
+  
+  </details>
 
 Procedure:
 
