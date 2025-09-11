@@ -5,6 +5,7 @@ the [Pull app](https://github.com/apps/pull) is widely used in ODH for syncing r
 There are few gotchas:
 - ensure the `tide/merge-method-merge` label is set, this will ensure sync PRs will be merge-committed (not squashed)
 - the Pull app checks the commits in this repo with the same hash as from upstream
+- ensure your github handle is present as approver in this ODH/model-registry's [OWNERS file](https://github.com/opendatahub-io/model-registry/blob/main/OWNERS).
 
 To manage the PRs by this app:
 - ensure `tide/merge-method-merge` label is actually applied in the automatic PR by the app.
