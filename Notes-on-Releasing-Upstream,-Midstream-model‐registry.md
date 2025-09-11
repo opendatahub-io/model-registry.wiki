@@ -27,18 +27,18 @@ Ask the QE roles if they already synced `stable` branch here in midstream with t
 Example:<br/>
 Ensure there is no open pending PR titled "sync: main to stable"
   - (or done manually)
-  <details>
-  
-  ```sh
-  git checkout odh-main
-  git pull odh main
-  git checkout odh-stable
-  git pull odh stable
-  git merge --no-ff odh/main -s -m "Merge branch 'main' into stable"
-  git push odh stable
-  ```
-  
-  </details>
+    <details>
+    
+    ```sh
+    git checkout odh-main
+    git pull odh main
+    git checkout odh-stable
+    git pull odh stable
+    git merge --no-ff odh/main -s -m "Merge branch 'main' into stable"
+    git push odh stable
+    ```
+    
+    </details>
 
 Procedure:
 
