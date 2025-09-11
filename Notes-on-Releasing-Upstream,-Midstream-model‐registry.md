@@ -30,6 +30,7 @@ git pull odh stable
 git merge --no-ff odh/main -s -m "Merge branch 'main' into stable"
 git push odh stable
 ```
+</details>
 
 
 Procedure:
