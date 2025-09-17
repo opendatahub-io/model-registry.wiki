@@ -2,6 +2,8 @@ the [Pull app](https://github.com/apps/pull) is widely used in ODH for syncing r
 
 # Happy path
 
+**Exec Summary**: Observe a PR named `[pull] main from kubeflow:main` in this Midstream repo, and merge it with merge commit.
+
 There are few gotchas:
 - ensure the `tide/merge-method-merge` label is set, this will ensure sync PRs will be merge-committed (not squashed)
 - the Pull app checks the commits in this repo with the same hash as from upstream
@@ -13,6 +15,15 @@ To manage the PRs by this app:
   - for commits to keep, I mention them in a "keep (link)" in the review
   - for commits to skip, I create a revert commit, and I mention them in a "skip (links)" in the review 
 - providing the link to the original PR from Kubeflow repo in the review, make it a bit easier to see from upstream where/when it was incorporated midstream.
+- use Approve button in GitHub (Changes tab, add your code review as Approve radio button) in addition to `/ok-to-test`, `/lgtm` and `/approve` in the body;
+  - this is required since OpenDataHub github org implemented a constraint that at least 1 Approver must github-approve the PR before even a bot can merge it
+  - failing to use the github-approval will cause the Tide to report "in merge pool" indefinitely
+
+
+## Triggering the Happy Path
+
+Not seeing the Pull Request named `[pull] main from kubeflow:main` in this Midstream repo?<br/>
+You can prioritize the automatic sync by visiting this link: https://pull.git.ci/process/opendatahub-io/model-registry
 
 # Resolving conflicts
 
