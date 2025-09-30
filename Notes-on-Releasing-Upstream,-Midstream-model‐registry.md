@@ -78,7 +78,7 @@ Create a PR to update what's needed on the release branch, i.e. the manifest ima
 git checkout -b tarilabs-$TDATE-release-odh
 pushd manifests/kustomize/base && kustomize edit set image quay.io/opendatahub/model-registry=quay.io/opendatahub/model-registry:$VVERSION && popd
 pushd manifests/kustomize/options/csi && kustomize edit set image quay.io/opendatahub/model-registry-storage-initializer=quay.io/opendatahub/model-registry-storage-initializer:$VVERSION && popd
-pushd manifests/kustomize/options/catalog && kustomize edit set image quay.io/opendatahub/model-registry=quay.io/opendatahub/model-registry:$VVERSION && popd
+pushd manifests/kustomize/options/catalog/base && kustomize edit set image quay.io/opendatahub/model-registry=quay.io/opendatahub/model-registry:$VVERSION && popd
 # we do not make use of UI manifests Midstream.
 git add .
 git commit -s
