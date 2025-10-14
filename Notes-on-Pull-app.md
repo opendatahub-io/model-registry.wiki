@@ -86,6 +86,10 @@ echo "https://github.com/opendatahub-io/model-registry/compare/main...tarilabs:m
 
 at this point, refer back to [guideline for the happy path](#happy-path) and close the superseeded PR.
 
+# Downstream Sync
+
+Once the changes are in the midstream stable branch, they will automatically be synced downstream. If that sync process errors and needs to be manually run, that can be done here: https://github.com/red-hat-data-services/rhods-devops-infra/actions/workflows/upstream-auto-merge.yaml
+
 # Examples
 
 Some examples:
