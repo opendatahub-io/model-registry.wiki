@@ -112,7 +112,7 @@ popd
 
 - optional. if you create the tag from local git (see point below); await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/opendatahub-io/model-registry/actions
 
-- kick-start the release from Konflux: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml by selecting Repository name `model-registry`, Target Release Branch `release/v...` and New version `v...` (you can reference [this example](https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml) run)
+- kick-start the release from Konflux: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-onboarder.yml by selecting Repository name `model-registry`, Target Release Branch `release/v...` and New version `v...` (you can reference [this example](https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-release-onboarder.yml) run)
 
   - merge the KONFLUX PR on the target-release branch created by automation; this will publish the container image(s).
 
