@@ -112,7 +112,7 @@ popd
 
 - optional. if you create the tag from local git (see point below); await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/opendatahub-io/model-registry/actions
 
-- Run the ODH Konflux Onboarder workflog: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-onboarder.yml:
+- Run the ODH Konflux Onboarder workflow: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-onboarder.yml:
   - **Repository name**: `model-registry`
   - **Target branch for the PR**: `release/vX.Y.Z`
   - **Select build type**: Release
@@ -155,7 +155,7 @@ you can follow this example: https://github.com/opendatahub-io/model-registry-op
 
 - merge the PR
 
-- Run the ODH Konflux Onboarder workflog: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-onboarder.yml:
+- Run the ODH Konflux Onboarder workflow: https://github.com/opendatahub-io/odh-konflux-central/actions/workflows/odh-konflux-onboarder.yml:
   - **Repository name**: `model-registry-operator`
   - **Target branch for the PR**: `release/vX.Y.Z`
   - **Select build type**: Release
