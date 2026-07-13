@@ -134,6 +134,32 @@ upstream	git@github.com:opendatahub-io/model-registry-operator.git (fetch)
 upstream	git@github.com:opendatahub-io/model-registry-operator.git (push)
 ```
 
+### Update `component_metadata.yaml` on `main`
+
+> [!IMPORTANT]
+> The file [`config/component_metadata.yaml`](https://github.com/opendatahub-io/model-registry-operator/blob/main/config/component_metadata.yaml) tracks the upstream release versions of each component. The downstream (RHOAI) operator repo picks up whatever value is on `stable` when a Konflux nudge lands — if this file is not updated **before** the nudge, customers see incorrect version information and upgrade documentation is wrong.
+
+Update `component_metadata.yaml` on `main` **before** creating the release branch, so that the version flows to `stable` (via sync) in time for the Konflux nudge:
+
+```sh
+git checkout main
+git pull upstream main
+git checkout -b $USER-$TDATE-component-metadata
+
+# Set all version fields to the new release version
+sed -i "s/version: .*/version: $VVERSION/" config/component_metadata.yaml
+
+git add config/component_metadata.yaml
+git commit -s -m "chore: update component_metadata.yaml to $VVERSION"
+git push --set-upstream origin $USER-$TDATE-component-metadata
+```
+
+- create PR ⚠️ targeting `main` on `opendatahub-io/model-registry-operator` ⚠️
+- merge the PR
+- ensure the `main` → `stable` sync picks up this change before proceeding (check for a pending "sync: main to stable" PR, or trigger one manually)
+
+### Create the release branch
+
 - ensure the release branch was created as part of the release cycle above, or create it now if following a different process.
 
 > [!NOTE]
@@ -149,6 +175,8 @@ git push upstream release/v0.2.3
 ```
 
 </details>
+
+### Create the release PR
 
 - create PR ⚠️ targeting the _release branch_ ⚠️ specifically
 you can follow this example: https://github.com/opendatahub-io/model-registry-operator/pull/301
