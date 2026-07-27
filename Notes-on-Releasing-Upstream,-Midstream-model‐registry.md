@@ -93,20 +93,6 @@ git push --set-upstream origin tarilabs-$TDATE-release-odh
 
 ---
 
-> [!NOTE]
-> It is helpful to create the release branch in the operator at this point (see below)
-
-```sh
-pushd ../model-registry-operator
-git checkout stable
-git pull upstream stable
-git checkout -b release/$VVERSION
-git push upstream release/$VVERSION
-popd
-```
-
----
-
 - create PR ⚠️ targeting `opendatahub-io` organization and the _release branch_ ⚠️ specifically (title ~like: `chore: align manifest for 0.2.10 for ODH`)
 - merge the PR
 
