@@ -88,7 +88,7 @@ git push -u upstream release/$VVERSION
 Create a PR to update what's needed on the release branch, i.e. the manifest images (although, these are not used in Midstream)
 
 ```
-git switch -c release-odh-$$VERSION
+git switch -c release-odh-$VVERSION
 pushd manifests/kustomize/base && kustomize edit set image quay.io/opendatahub/model-registry=quay.io/opendatahub/model-registry:$VVERSION && popd
 pushd manifests/kustomize/options/csi && kustomize edit set image quay.io/opendatahub/model-registry-storage-initializer=quay.io/opendatahub/model-registry-storage-initializer:$VVERSION && popd
 pushd manifests/kustomize/options/catalog/base && kustomize edit set image quay.io/opendatahub/model-registry=quay.io/opendatahub/model-registry:$VVERSION && popd
