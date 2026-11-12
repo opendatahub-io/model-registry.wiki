@@ -1,5 +1,3 @@
-These are just some companion notes on the procedure currently used to release Upstream, Midstream model-registry.
-
 ## Assumptions
 
 For model-registry:
