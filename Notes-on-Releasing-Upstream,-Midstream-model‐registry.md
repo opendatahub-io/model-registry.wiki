@@ -75,26 +75,18 @@ this creates the release branch Midstream.
 Create a PR to update what's needed on the release branch, i.e. the manifest images (although, these are not used in Midstream)
 
 ```
-git checkout -b tarilabs-$TDATE-release-odh
+git switch -c release-odh-$$VERSION
 pushd manifests/kustomize/base && kustomize edit set image quay.io/opendatahub/model-registry=quay.io/opendatahub/model-registry:$VVERSION && popd
 pushd manifests/kustomize/options/csi && kustomize edit set image quay.io/opendatahub/model-registry-storage-initializer=quay.io/opendatahub/model-registry-storage-initializer:$VVERSION && popd
 pushd manifests/kustomize/options/catalog/base && kustomize edit set image quay.io/opendatahub/model-registry=quay.io/opendatahub/model-registry:$VVERSION && popd
 # we do not make use of UI manifests Midstream.
-git add .
-git commit -s
-
-# suggested commit msg: "chore: align manifest for 0.2.10 for ODH"
-
-# using `git push origin`
-# will give back convenient command on the screen for copy/paste:
-# eg: git push --set-upstream origin tarilabs-20241108-release-odh
-git push --set-upstream origin tarilabs-$TDATE-release-odh
+git add -asm "chore: update manifests for $VVERSION"
 ```
 
 ---
 
-- create PR ⚠️ targeting `opendatahub-io` organization and the _release branch_ ⚠️ specifically (title ~like: `chore: align manifest for 0.2.10 for ODH`)
-- merge the PR
+- create PR ⚠️ targeting `opendatahub-io` organization and the _release branch_ ⚠️ specifically: `gh pr create --repo opendatahub-io/model-registry --base release/$VVERSION`
+- merge the PR (you may manually add the `lgtm` and `approved` labels)
 
 - optional. if you create the tag from local git (see point below); await GHA complete that push Container images to docker.io or any other KF registry: https://github.com/opendatahub-io/model-registry/actions
 
